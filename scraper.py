@@ -1,114 +1,114 @@
 import json
 import re
 from datetime import datetime, timezone
-from urllib.parse import urljoin
-import requests
-from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
-URL = "https://fruityblox.com/blox-fruits-value-list"
-OUTPUT_FILE = "values.json"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+URL = "https://bloxfruitsvalues.com/value-list"
 
-NON_TRADABLE = {"ADDS", "DRAGON TOKEN", "ECLIPSE"}
-
-GAMEPASSES = {
-    "FRUIT NOTIFIER",
-    "DARK BLADE",
-    "MYTHICAL SCROLL",
-    "2X MASTERY",
-    "2X MONEY",
-    "LEGENDARY SCROLL",
-    "FRUIT STORAGE",
-    "2X BOSS DROPS",
-    "FAST BOATS",
-}
-
-def parse_value(raw: str) -> int:
-    cleaned = re.sub(r"[^0-9.]", "", raw.strip())
-    return int(float(cleaned)) if cleaned else 0
-
-def format_short(value: int) -> str:
-    if value <= 0:
-        return "0"
-    if value >= 1_000_000_000:
-        return f"{value / 1_000_000_000:.2f}".rstrip("0").rstrip(".") + "B"
-    if value >= 1_000_000:
-        return f"{value / 1_000_000:.2f}".rstrip("0").rstrip(".") + "M"
-    if value >= 1_000:
-        return f"{value / 1_000:.2f}".rstrip("0").rstrip(".") + "K"
-    return str(value)
-
-def detect_category(name: str, value: int) -> str:
-    upper = name.upper()
-    if upper in NON_TRADABLE or value == 0:
-        return "non-tradable"
-    if upper in GAMEPASSES:
-        return "gamepass"
-    if "PERM" in upper:
-        return "permanent"
-    if any(k in upper for k in ("LIGHTNING", "PAIN", "EAGLE", "BOMB", "DIAMOND", "PARROT")):
-        return "variant"
-    return "fruit"
-
-def extract_img_url(anchor, base_url: str):
-    img = anchor.find("img") or (anchor.parent.find("img") if anchor.parent else None)
-    if not img:
+def parse_value(text: str):
+    cleaned = text.upper().replace(",", "")
+    m = re.search(r"([0-9]+(?:\.[0-9]+)?)\s*([KMB])?", cleaned)
+    if not m:
         return None
-    for attr in ("src", "data-src", "data-lazy-src"):
-        val = img.get(attr)
-        if val and not val.startswith("data:image"):
-            return urljoin(base_url, val.strip())
-    srcset = img.get("srcset")
-    if srcset:
-        first = srcset.split(",")[0].strip().split(" ")[0]
-        if first:
-            return urljoin(base_url, first)
-    return None
+    num = float(m.group(1))
+    mult = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}.get(m.group(2) or "", 1)
+    return num * mult
 
-def main():
-    res = requests.get(URL, headers=HEADERS, timeout=20)
-    res.raise_for_status()
-    soup = BeautifulSoup(res.text, "html.parser")
+def slugify(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
-    items = []
-    seen = set()
+def extract_mode_items(page, mode: str):
+    btn = page.get_by_role("button", name=re.compile(rf"^{mode}$", re.I))
+    if btn.count() > 0:
+        btn.first.click()
+        page.wait_for_timeout(1500)
 
-    for a in soup.find_all("a", href=re.compile(r"^/items/")):
-        lines = [t.strip() for t in a.get_text("\n").split("\n") if t.strip()]
+    cards = page.locator("a[href*='/value-list/'], [class*='card']")
+    results = []
+
+    for i in range(cards.count()):
+        card = cards.nth(i)
+        lines = [ln.strip() for ln in card.inner_text().splitlines() if ln.strip()]
         if len(lines) < 2:
             continue
 
-        name = lines[0].upper()
-        if name in seen:
-            continue
-        seen.add(name)
+        name = lines[0]
+        slug = slugify(name)
+        val_line = next((ln for ln in lines[1:] if re.search(r"\d+(?:\.\d+)?\s*[KMB]", ln, re.I)), None)
+        value_num = parse_value(val_line) if val_line else None
 
-        value = parse_value(lines[-1])
-        tradable = value > 0 and name not in NON_TRADABLE
-        img_url = extract_img_url(a, URL)
+        # Elak salin nilai regular ke permanent jika gagal dibaca
+        if mode == "permanent" and val_line is None:
+            value_num = None
 
-        items.append({
-            "id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
-            "name": name,
-            "value": value,
-            "displayValue": "Non-Tradable" if not tradable else format_short(value),
-            "category": detect_category(name, value),
-            "tradable": tradable,
-            "imageUrl": img_url,
+        demand_match = re.search(r"(\d{1,2})\s*/\s*10", "\n".join(lines))
+        demand_score = int(demand_match.group(1)) if demand_match else None
+
+        img = card.locator("img").first
+        img_src = img.get_attribute("src") if img.count() > 0 else None
+
+        results.append({
+            "id": f"{slug}-{mode}",
+            "slug": slug,
+            "name": f"{name} (Permanent)" if mode == "permanent" else name,
+            "mode": mode,
+            "rarity": None,
+            "category": "Fruits",
+            "value": value_num,
+            "displayValue": val_line if value_num is not None else None,
+            "demandScore": demand_score,
+            "demandLabel": None,
+            "trend": None,
+            "change7d": None,
+            "wantCount": None,
+            "haveCount": None,
+            "updatedAt": None,
+            "imageUrl": img_src,
         })
+    return results
 
-    if not items:
-        raise RuntimeError("Tiada item diekstrak; values.json tidak ditimpa.")
+def validate_and_merge(regular_items, permanent_items):
+    merged = {}
+    for item in regular_items + permanent_items:
+        item_id = item["id"]
+        if item_id in merged:
+            # Kekalkan rekod pertama yang sah, jangan timpa secara senyap
+            continue
+        merged[item_id] = item
 
+    items = list(merged.values())
+    reg_count = sum(1 for x in items if x["mode"] == "regular")
+    perm_count = sum(1 for x in items if x["mode"] == "permanent")
+    perm_null = sum(1 for x in items if x["mode"] == "permanent" and x["value"] is None)
+
+    print(f"Gate check -> total={len(items)}, regular={reg_count}, permanent={perm_count}, permanent_null={perm_null}")
+    return items, reg_count, perm_count
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        page = browser.new_page()
+        page.goto(URL, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(4000)
+
+        regular_items = extract_mode_items(page, "regular")
+        permanent_items = extract_mode_items(page, "permanent")
+        browser.close()
+
+    items, reg_count, perm_count = validate_and_merge(regular_items, permanent_items)
     payload = {
         "source": URL,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "totalItems": len(items),
+        "counts": {
+            "total": len(items),
+            "regular": reg_count,
+            "permanent": perm_count,
+        },
         "items": items,
     }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
+    with open("values.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     main()
