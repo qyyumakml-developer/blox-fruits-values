@@ -21,11 +21,23 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def extract_mode_items(page, mode: str):
-    btn = page.get_by_role("button", name=re.compile(rf"^{mode}$", re.I))
+def switch_mode(page, mode: str):
+    variant = page.locator(f'[data-testid="browse-variant"][data-choice="{mode}"]').first
+    if variant.count() > 0:
+        is_current = variant.get_attribute("aria-current")
+        if is_current != "true":
+            variant.evaluate("el => el.click()")
+            page.wait_for_timeout(1500)
+        return
+
+    btn = page.get_by_role("button", name=re.compile(rf"^{mode}$", re.I)).first
     if btn.count() > 0:
-        btn.first.click()
+        btn.click(force=True, timeout=10000)
         page.wait_for_timeout(1500)
+
+
+def extract_mode_items(page, mode: str):
+    switch_mode(page, mode)
 
     cards = page.locator("a[href*='/value-list/'], [class*='card']")
     results = []
