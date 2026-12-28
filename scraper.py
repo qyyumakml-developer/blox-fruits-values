@@ -30,9 +30,9 @@ def slugify(name: str) -> str:
 
 
 def scroll_page(page):
-    for _ in range(8):
-        page.mouse.wheel(0, 1400)
-        page.wait_for_timeout(500)
+    for _ in range(10):
+        page.mouse.wheel(0, 1600)
+        page.wait_for_timeout(450)
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(500)
 
@@ -46,66 +46,59 @@ def switch_mode(page, mode: str):
             scroll_page(page)
 
 
-def debug_dom(page, mode: str):
-    info = page.evaluate(
-        """() => {
-            const anchors = [...document.querySelectorAll('a')].map(a => ({
-                href: a.getAttribute('href') || '',
-                text: (a.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 90)
-            })).filter(x => x.href.includes('value') || x.href.includes('fruit') || x.href.includes('item'));
-            return {
-                title: document.title,
-                url: location.href,
-                matchCount: anchors.length,
-                sample: anchors.slice(0, 15)
-            };
-        }"""
-    )
-    print(f"DEBUG [{mode}]: {json.dumps(info, ensure_ascii=False)}")
-
-
 def extract_mode_items(page, mode: str):
     switch_mode(page, mode)
-    debug_dom(page, mode)
 
-    anchors = page.locator("a[href*='/value-list/']")
+    raw_cards = page.evaluate(
+        """() => {
+            const links = [...document.querySelectorAll('a[href*="/items/"]')];
+            return links.map(a => {
+                const href = a.getAttribute('href') || '';
+                const card = a.closest('[class*="card"], article, li') || a.parentElement || a;
+                const img = card.querySelector('img');
+                const src = img ? (img.getAttribute('src') || img.getAttribute('data-src') || '') : '';
+                const alt = img ? (img.getAttribute('alt') || '') : '';
+                const text = (card.innerText || a.innerText || '').trim();
+                return { href, text, src, alt };
+            });
+        }"""
+    )
+
     items = []
     seen = set()
 
-    for i in range(anchors.count()):
-        el = anchors.nth(i)
-        href = (el.get_attribute("href") or "").strip()
-        if not href or href.rstrip("/").endswith("/value-list"):
+    for row in raw_cards:
+        href = (row.get("href") or "").strip()
+        m_slug = re.search(r"/items/([a-z0-9-]+)", href, re.I)
+        if not m_slug:
             continue
 
-        lines = [ln.strip() for ln in el.inner_text().splitlines() if ln.strip()]
-        if not lines:
+        slug = slugify(m_slug.group(1))
+        item_id = f"{slug}-{mode}"
+        if item_id in seen:
             continue
 
+        lines = [ln.strip() for ln in (row.get("text") or "").splitlines() if ln.strip()]
         name = next(
             (
                 ln for ln in lines
                 if ln.lower() not in TREND_WORDS
-                and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?\s*[KMB]", ln.strip(), re.I)
+                and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?\s*[KMB]", ln, re.I)
                 and "/10" not in ln
+                and not ln.lower().startswith("updated ")
             ),
             None,
         )
         if not name:
-            continue
-
-        slug = slugify(name)
-        item_id = f"{slug}-{mode}"
-        if item_id in seen:
-            continue
-        seen.add(item_id)
+            alt = (row.get("alt") or "").strip()
+            name = alt if alt else slug.replace("-", " ").title()
 
         blob = " ".join(lines)
         val_match = re.search(r"([0-9]+(?:\.[0-9]+)?\s*[KMB])", blob, re.I)
         disp = val_match.group(1).upper() if val_match else None
-        img = el.locator("img").first
-        img_url = normalize_url(img.get_attribute("src") if img.count() > 0 else None)
+        demand_match = re.search(r"(\d{1,2})\s*/\s*10", blob)
 
+        seen.add(item_id)
         items.append({
             "id": item_id,
             "slug": slug,
@@ -115,14 +108,14 @@ def extract_mode_items(page, mode: str):
             "category": "Fruits",
             "value": parse_value(disp) if disp else None,
             "displayValue": disp,
-            "demandScore": int(m.group(1)) if (m := re.search(r"(\d{1,2})\s*/\s*10", blob)) else None,
+            "demandScore": int(demand_match.group(1)) if demand_match else None,
             "demandLabel": None,
             "trend": next((w.title() for w in TREND_WORDS if re.search(rf"\b{w}\b", blob, re.I)), None),
             "change7d": None,
             "wantCount": None,
             "haveCount": None,
             "updatedAt": None,
-            "imageUrl": img_url,
+            "imageUrl": normalize_url(row.get("src")),
         })
 
     return items
@@ -151,7 +144,7 @@ def main():
     print(f"Gate check -> total={len(items)}, regular={reg_c}, permanent={perm_c}")
 
     if len(items) < 10:
-        raise RuntimeError(f"Too few items scraped ({len(items)}); check DEBUG logs above.")
+        raise RuntimeError(f"Too few items scraped ({len(items)}); selector still needs tuning.")
 
     payload = {
         "source": URL,
