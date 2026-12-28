@@ -1,0 +1,691 @@
+{
+  "source": "https://fruityblox.com/blox-fruits-value-list",
+  "updatedAt": "2026-12-28T12:31:35.371201+00:00",
+  "totalItems": 76,
+  "items": [
+    {
+      "id": "dragon-west",
+      "name": "DRAGON WEST",
+      "value": 1450000000,
+      "displayValue": "1.45B",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dragon-west.webp"
+    },
+    {
+      "id": "dragon-east",
+      "name": "DRAGON EAST",
+      "value": 1160000000,
+      "displayValue": "1.16B",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dragon-east.webp"
+    },
+    {
+      "id": "kitsune",
+      "name": "KITSUNE",
+      "value": 290000000,
+      "displayValue": "290M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/kitsune.webp"
+    },
+    {
+      "id": "yeti",
+      "name": "YETI",
+      "value": 160000000,
+      "displayValue": "160M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/yeti.webp"
+    },
+    {
+      "id": "gas",
+      "name": "GAS",
+      "value": 75000000,
+      "displayValue": "75M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/gas.webp"
+    },
+    {
+      "id": "tiger",
+      "name": "TIGER",
+      "value": 55000000,
+      "displayValue": "55M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/tiger.webp"
+    },
+    {
+      "id": "rumble",
+      "name": "RUMBLE",
+      "value": 40000000,
+      "displayValue": "40M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/rumble.webp"
+    },
+    {
+      "id": "dough",
+      "name": "DOUGH",
+      "value": 30000000,
+      "displayValue": "30M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dough.webp"
+    },
+    {
+      "id": "pain",
+      "name": "PAIN",
+      "value": 20000000,
+      "displayValue": "20M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/pain.webp"
+    },
+    {
+      "id": "t-rex",
+      "name": "T-REX",
+      "value": 20000000,
+      "displayValue": "20M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/t-rex.webp"
+    },
+    {
+      "id": "gravity",
+      "name": "GRAVITY",
+      "value": 15000000,
+      "displayValue": "15M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/gravity.webp"
+    },
+    {
+      "id": "buddha",
+      "name": "BUDDHA",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/buddha.webp"
+    },
+    {
+      "id": "control",
+      "name": "CONTROL",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/control.webp"
+    },
+    {
+      "id": "mammoth",
+      "name": "MAMMOTH",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/mammoth.webp"
+    },
+    {
+      "id": "portal",
+      "name": "PORTAL",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/portal.webp"
+    },
+    {
+      "id": "spirit",
+      "name": "SPIRIT",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/spirit.webp"
+    },
+    {
+      "id": "venom",
+      "name": "VENOM",
+      "value": 10000000,
+      "displayValue": "10M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/venom.webp"
+    },
+    {
+      "id": "shadow",
+      "name": "SHADOW",
+      "value": 6500000,
+      "displayValue": "6.5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/shadow.webp"
+    },
+    {
+      "id": "blizzard",
+      "name": "BLIZZARD",
+      "value": 5000000,
+      "displayValue": "5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/blizzard.webp"
+    },
+    {
+      "id": "creation",
+      "name": "CREATION",
+      "value": 3500000,
+      "displayValue": "3.5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/creation.webp"
+    },
+    {
+      "id": "phoenix",
+      "name": "PHOENIX",
+      "value": 2750000,
+      "displayValue": "2.75M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/phoenix.webp"
+    },
+    {
+      "id": "sound",
+      "name": "SOUND",
+      "value": 2500000,
+      "displayValue": "2.5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/sound.webp"
+    },
+    {
+      "id": "love",
+      "name": "LOVE",
+      "value": 1500000,
+      "displayValue": "1.5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/love.webp"
+    },
+    {
+      "id": "spider",
+      "name": "SPIDER",
+      "value": 1500000,
+      "displayValue": "1.5M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/spider.webp"
+    },
+    {
+      "id": "magma",
+      "name": "MAGMA",
+      "value": 1150000,
+      "displayValue": "1.15M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/magma.webp"
+    },
+    {
+      "id": "diamond",
+      "name": "DIAMOND",
+      "value": 1000000,
+      "displayValue": "1M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/diamond.webp"
+    },
+    {
+      "id": "quake",
+      "name": "QUAKE",
+      "value": 1000000,
+      "displayValue": "1M",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/quake.webp"
+    },
+    {
+      "id": "eagle",
+      "name": "EAGLE",
+      "value": 800000,
+      "displayValue": "800K",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/eagle.webp"
+    },
+    {
+      "id": "ghost",
+      "name": "GHOST",
+      "value": 800000,
+      "displayValue": "800K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/ghost.webp"
+    },
+    {
+      "id": "light",
+      "name": "LIGHT",
+      "value": 800000,
+      "displayValue": "800K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/light.webp"
+    },
+    {
+      "id": "rubber",
+      "name": "RUBBER",
+      "value": 700000,
+      "displayValue": "700K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/rubber.webp"
+    },
+    {
+      "id": "ice",
+      "name": "ICE",
+      "value": 550000,
+      "displayValue": "550K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/ice.webp"
+    },
+    {
+      "id": "sand",
+      "name": "SAND",
+      "value": 420000,
+      "displayValue": "420K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/sand.webp"
+    },
+    {
+      "id": "dark",
+      "name": "DARK",
+      "value": 400000,
+      "displayValue": "400K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dark.webp"
+    },
+    {
+      "id": "flame",
+      "name": "FLAME",
+      "value": 250000,
+      "displayValue": "250K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/flame.webp"
+    },
+    {
+      "id": "spike",
+      "name": "SPIKE",
+      "value": 180000,
+      "displayValue": "180K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/spike.webp"
+    },
+    {
+      "id": "smoke",
+      "name": "SMOKE",
+      "value": 100000,
+      "displayValue": "100K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/smoke.webp"
+    },
+    {
+      "id": "bomb",
+      "name": "BOMB",
+      "value": 80000,
+      "displayValue": "80K",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/bomb.webp"
+    },
+    {
+      "id": "spring",
+      "name": "SPRING",
+      "value": 60000,
+      "displayValue": "60K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/spring.webp"
+    },
+    {
+      "id": "blade",
+      "name": "BLADE",
+      "value": 50000,
+      "displayValue": "50K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/blade.webp"
+    },
+    {
+      "id": "spin",
+      "name": "SPIN",
+      "value": 7500,
+      "displayValue": "7.5K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/spin.webp"
+    },
+    {
+      "id": "rocket",
+      "name": "ROCKET",
+      "value": 5000,
+      "displayValue": "5K",
+      "category": "fruit",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/rocket.webp"
+    },
+    {
+      "id": "adds",
+      "name": "ADDS",
+      "value": 0,
+      "displayValue": "Non-Tradable",
+      "category": "non-tradable",
+      "tradable": false,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/adds.webp"
+    },
+    {
+      "id": "fruit-notifier",
+      "name": "FRUIT NOTIFIER",
+      "value": 1650000000,
+      "displayValue": "1.65B",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/fruit-notifier.webp"
+    },
+    {
+      "id": "dark-blade",
+      "name": "DARK BLADE",
+      "value": 580000000,
+      "displayValue": "580M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dark-blade.webp"
+    },
+    {
+      "id": "mythical-scroll",
+      "name": "MYTHICAL SCROLL",
+      "value": 400000000,
+      "displayValue": "400M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/mythical-scroll.webp"
+    },
+    {
+      "id": "2x-mastery",
+      "name": "2X MASTERY",
+      "value": 240000000,
+      "displayValue": "240M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/2x-mastery.webp"
+    },
+    {
+      "id": "2x-money",
+      "name": "2X MONEY",
+      "value": 240000000,
+      "displayValue": "240M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/2x-money.webp"
+    },
+    {
+      "id": "legendary-scroll",
+      "name": "LEGENDARY SCROLL",
+      "value": 230000000,
+      "displayValue": "230M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/legendary-scroll.webp"
+    },
+    {
+      "id": "fruit-storage",
+      "name": "FRUIT STORAGE",
+      "value": 220000000,
+      "displayValue": "220M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/fruit-storage.webp"
+    },
+    {
+      "id": "2x-boss-drops",
+      "name": "2X BOSS DROPS",
+      "value": 140000000,
+      "displayValue": "140M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/2x-boss-drops.webp"
+    },
+    {
+      "id": "fast-boats",
+      "name": "FAST BOATS",
+      "value": 140000000,
+      "displayValue": "140M",
+      "category": "gamepass",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/fast-boats.webp"
+    },
+    {
+      "id": "perm-dragon-token",
+      "name": "PERM DRAGON TOKEN",
+      "value": 2810000000,
+      "displayValue": "2.81B",
+      "category": "permanent",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/perm-dragon-token.webp"
+    },
+    {
+      "id": "purple-lightning",
+      "name": "PURPLE LIGHTNING",
+      "value": 1050000000,
+      "displayValue": "1.05B",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/purple-lightning.webp"
+    },
+    {
+      "id": "parrot",
+      "name": "PARROT",
+      "value": 295000000,
+      "displayValue": "295M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/parrot.webp"
+    },
+    {
+      "id": "yellow-lightning",
+      "name": "YELLOW LIGHTNING",
+      "value": 290000000,
+      "displayValue": "290M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/yellow-lightning.webp"
+    },
+    {
+      "id": "red-lightning",
+      "name": "RED LIGHTNING",
+      "value": 220000000,
+      "displayValue": "220M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/red-lightning.webp"
+    },
+    {
+      "id": "celestial-pain",
+      "name": "CELESTIAL PAIN",
+      "value": 180000000,
+      "displayValue": "180M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/celestial-pain.webp"
+    },
+    {
+      "id": "super-spirit-pain",
+      "name": "SUPER SPIRIT PAIN",
+      "value": 180000000,
+      "displayValue": "180M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/super-spirit-pain.webp"
+    },
+    {
+      "id": "green-lightning",
+      "name": "GREEN LIGHTNING",
+      "value": 160000000,
+      "displayValue": "160M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/green-lightning.webp"
+    },
+    {
+      "id": "sadness-pain",
+      "name": "SADNESS PAIN",
+      "value": 150000000,
+      "displayValue": "150M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/sadness-pain.webp"
+    },
+    {
+      "id": "torment-pain",
+      "name": "TORMENT PAIN",
+      "value": 150000000,
+      "displayValue": "150M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/torment-pain.webp"
+    },
+    {
+      "id": "frustration-pain",
+      "name": "FRUSTRATION PAIN",
+      "value": 110000000,
+      "displayValue": "110M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/frustration-pain.webp"
+    },
+    {
+      "id": "requiem-eagle",
+      "name": "REQUIEM EAGLE",
+      "value": 75000000,
+      "displayValue": "75M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/requiem-eagle.webp"
+    },
+    {
+      "id": "glacier-eagle",
+      "name": "GLACIER EAGLE",
+      "value": 55000000,
+      "displayValue": "55M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/glacier-eagle.webp"
+    },
+    {
+      "id": "matrix-eagle",
+      "name": "MATRIX EAGLE",
+      "value": 55000000,
+      "displayValue": "55M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/matrix-eagle.webp"
+    },
+    {
+      "id": "azura-bomb",
+      "name": "AZURA BOMB",
+      "value": 50000000,
+      "displayValue": "50M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/azura-bomb.webp"
+    },
+    {
+      "id": "nuclear-bomb",
+      "name": "NUCLEAR BOMB",
+      "value": 50000000,
+      "displayValue": "50M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/nuclear-bomb.webp"
+    },
+    {
+      "id": "thermite-bomb",
+      "name": "THERMITE BOMB",
+      "value": 50000000,
+      "displayValue": "50M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/thermite-bomb.webp"
+    },
+    {
+      "id": "rose-quartz-diamond",
+      "name": "ROSE QUARTZ DIAMOND",
+      "value": 35000000,
+      "displayValue": "35M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/rose-quartz-diamond.webp"
+    },
+    {
+      "id": "emerald-diamond",
+      "name": "EMERALD DIAMOND",
+      "value": 32500000,
+      "displayValue": "32.5M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/emerald-diamond.webp"
+    },
+    {
+      "id": "topaz-diamond",
+      "name": "TOPAZ DIAMOND",
+      "value": 32500000,
+      "displayValue": "32.5M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/topaz-diamond.webp"
+    },
+    {
+      "id": "ruby-diamond",
+      "name": "RUBY DIAMOND",
+      "value": 25000000,
+      "displayValue": "25M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/ruby-diamond.webp"
+    },
+    {
+      "id": "celebration-bomb",
+      "name": "CELEBRATION BOMB",
+      "value": 15000000,
+      "displayValue": "15M",
+      "category": "variant",
+      "tradable": true,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/celebration-bomb.webp"
+    },
+    {
+      "id": "dragon-token",
+      "name": "DRAGON TOKEN",
+      "value": 0,
+      "displayValue": "Non-Tradable",
+      "category": "non-tradable",
+      "tradable": false,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/dragon-token.webp"
+    },
+    {
+      "id": "eclipse",
+      "name": "ECLIPSE",
+      "value": 0,
+      "displayValue": "Non-Tradable",
+      "category": "non-tradable",
+      "tradable": false,
+      "imageUrl": "https://assets.fruityblox.com/blox-fruits/eclipse.webp"
+    }
+  ]
+}
